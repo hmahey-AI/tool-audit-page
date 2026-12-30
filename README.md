@@ -20,7 +20,7 @@ Find where your tool page ranks on Google, see whether its layout works like a t
    npm start
    ```
 
-You get a report in `audit.md` and a full-page screenshot in `audit.png`. The audit never submits your form.
+You get a PDF report in `audit.pdf`, the same text in `audit.md` and a full-page screenshot in `audit.png`. The audit never submits your form.
 
 ## Check your Google position automatically (optional)
 
@@ -34,15 +34,20 @@ node audit.mjs https://yoursite.com/tools/spf-checker "free spf checker" --after
 
 Run `node audit.mjs --help` for every option.
 
-## Use it with Claude Code
+## Use it with Claude
 
-Open this folder in Claude Code and run:
+Connect **one** of these in Claude. Either one does the Google search and the page check.
+
+- Apify: `https://mcp.apify.com`
+- DataForSEO: `https://mcp.dataforseo.com/v3/mcp`
+
+Then copy the prompt from [the workflow page](https://hmahey-ai.github.io/automation/tool-page-ranking/#setup). In Claude Code, open this folder and run:
 
 ```
 /tool-audit https://yoursite.com/tools/spf-checker "free spf checker"
 ```
 
-Claude runs the audit, plans the fixes and waits for your approval. To let it build them, give it access to your website project too.
+Claude checks the connection first and stops if there isn't one. The scores and fixes come from the fixed rules in this kit, not from Claude's opinion. The kit also refuses page data that was changed or cut short on the way.
 
 ## What it scores
 
@@ -63,5 +68,7 @@ It can't read tools inside an iframe, and some sites block automated browsers.
 ## Credit
 
 Based on Koray Tuğberk Gübür's ideas about [visual semantics](https://searchengineland.com/visual-semantics-topical-authority-482254). The checks and points are our own, and Google hasn't confirmed this as a ranking rule.
+
+The report uses the [Schibsted Grotesk](fonts/LICENSE) font.
 
 Created by Harshit Mahey. Free to use under the [MIT licence](LICENSE).

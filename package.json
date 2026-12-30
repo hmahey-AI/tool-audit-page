@@ -17,7 +17,6 @@
     "node": ">=20.12"
   },
   "dependencies": {
-    "@fontsource/schibsted-grotesk": "^6.0.2",
     "pdfkit": "^0.17.2",
     "playwright": "^1.49.0"
   }
