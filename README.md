@@ -1,5 +1,7 @@
 # Tool page audit
 
+**[Try it in your browser](https://hmahey-ai.github.io/tools/tool-page-audit/)**, with nothing to install.
+
 Find where your tool page ranks on Google, see whether its layout works like a tool, and get a list of fixes. It works on any checker, calculator, converter or generator.
 
 ## Start in three steps
