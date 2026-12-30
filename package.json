@@ -4,6 +4,7 @@
   "description": "Find where a tool page ranks on Google, score its layout and get a list of fixes",
   "type": "module",
   "private": true,
+  "license": "MIT",
   "repository": "github:hmahey-AI/tool-audit-page",
   "bin": { "tool-audit-page": "audit.mjs" },
   "scripts": { "start": "node audit.mjs", "test": "node --test" },

@@ -62,4 +62,4 @@ It can't read tools inside an iframe, and some sites block automated browsers.
 
 Based on Koray Tuğberk Gübür's ideas about [visual semantics](https://searchengineland.com/visual-semantics-topical-authority-482254). The checks and points are our own, and Google hasn't confirmed this as a ranking rule.
 
-Created by Harshit Mahey.
+Created by Harshit Mahey. Free to use under the [MIT licence](LICENSE).
