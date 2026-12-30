@@ -3,3 +3,8 @@ node_modules/
 audit.md
 audit.png
 audit.json
+report.*
+audit.pdf
+facts.json
+serp.json
+indexed.json

@@ -6,8 +6,19 @@
   "private": true,
   "license": "MIT",
   "repository": "github:hmahey-AI/tool-audit-page",
-  "bin": { "tool-audit-page": "audit.mjs" },
-  "scripts": { "start": "node audit.mjs", "test": "node --test" },
-  "engines": { "node": ">=20.12" },
-  "dependencies": { "playwright": "^1.49.0" }
+  "bin": {
+    "tool-audit-page": "audit.mjs"
+  },
+  "scripts": {
+    "start": "node audit.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@fontsource/schibsted-grotesk": "^6.0.2",
+    "pdfkit": "^0.17.2",
+    "playwright": "^1.49.0"
+  }
 }
