@@ -52,3 +52,9 @@ test('writes a PDF with the author and site', async () => {
   await writePdf(f, { ...a, page: m.url, query: 'q', country: 'India', date: 'today', source: '', rank: null, indexed: null, score: r.score, verdict: 'x', rows: r.rows });
   const s = readFileSync(f, 'latin1'); rmSync(f); assert.match(s, /^%PDF/); assert.match(s, /hmahey-ai\.github\.io/);
 });
+
+import { buildPrompt } from '../lib/fixes.js';
+test('the build prompt holds every fix, and is empty when nothing is wrong', () => {
+  const m = { ...base, fields: [field('Email', 'email')] }, a = report(m, audit(m, 'free spf checker', 'email'), 'free spf checker', null, null), p = buildPrompt(m.url, 'free spf checker', a);
+  assert.ok(a.fixes.length && a.fixes.every(f => p.includes(f.title) && f.todo.every(t => p.includes(t.replace('at the end of this report', 'below'))))); assert.match(p, /Wait for my OK/); assert.equal(buildPrompt(m.url, 'q', { fixes: [] }), '');
+});

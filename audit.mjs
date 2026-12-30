@@ -5,7 +5,7 @@ import { createInterface } from 'node:readline';
 import { measureToolPage } from './lib/measure.js';
 import { audit, ranking } from './lib/score.js';
 import { googleResults } from './lib/google.js';
-import { report } from './lib/fixes.js';
+import { report, buildPrompt } from './lib/fixes.js';
 import { writePdf, BRAND } from './lib/pdf.js';
 import { load, readFacts, readSerp, siteQuery, inputs } from './lib/input.js';
 
@@ -103,5 +103,7 @@ try {
   await writeFile(`${o.out}.md`, md.join('\n'));
   if (o.json) await writeFile(`${o.out}.json`, JSON.stringify({ facts, ...data }, null, 2));
   await writePdf(`${o.out}.pdf`, data);
-  console.log(md.join('\n') + `\nSaved ${o.out}.pdf and ${o.out}.md`);
+  const build = buildPrompt(url, query, a);
+  await writeFile('build-prompt.txt', build || 'Every check passed, so there is nothing to build.\n');
+  console.log(md.join('\n') + `\nSaved ${o.out}.pdf, ${o.out}.md and build-prompt.txt`);
 } catch (e) { fail('No report was made. ' + e.message); }

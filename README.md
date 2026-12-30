@@ -20,7 +20,7 @@ Find where your tool page ranks on Google, see whether its layout works like a t
    npm start
    ```
 
-You get a PDF report in `audit.pdf`, the same text in `audit.md` and a full-page screenshot in `audit.png`. The audit never submits your form.
+You get a PDF report in `audit.pdf`, the same text in `audit.md`, a full-page screenshot in `audit.png`, and `build-prompt.txt`, a ready prompt for Claude Code with your fixes in it. The audit never submits your form.
 
 ## Check your Google position automatically (optional)
 
